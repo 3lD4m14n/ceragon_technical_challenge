@@ -1,114 +1,114 @@
 # Library Management System
 
-Sistema completo de gestión de biblioteca con backend Django REST Framework y frontend React + TypeScript.
+Complete library management system with Django REST Framework backend and React + TypeScript frontend.
 
-## ⚡ Inicio Rápido
+## ⚡ Quick Start
 
-### Opción 1: Despliegue Automático con Script (Recomendado)
+### Option 1: Automatic Deployment with Script (Recommended)
 
 ```bash
-# Hacer el script ejecutable (solo primera vez)
+# Make the script executable (only first time)
 chmod +x deploy.sh
 
-# Desplegar todo el proyecto
+# Deploy the entire project
 ./deploy.sh
 ```
 
-El script hará automáticamente:
-- ✅ Verificar Docker y Docker Compose
-- ✅ Construir y levantar los contenedores
-- ✅ Ejecutar migraciones de base de datos
-- ✅ Opción para crear superusuario
-- ✅ Opción para cargar datos de prueba
+The script will automatically:
+- ✅ Verify Docker and Docker Compose
+- ✅ Build and start containers
+- ✅ Run database migrations
+- ✅ Option to create superuser
+- ✅ Option to load test data
 
-### Scripts Disponibles
+### Available Scripts
 
-| Script | Descripción |
+| Script | Description |
 |--------|-------------|
-| `./deploy.sh` | 🚀 Despliega todo el proyecto con Docker |
-| `./stop.sh` | 🛑 Detiene los servicios |
-| `./logs.sh [service]` | 📊 Muestra logs (opcional: frontend, backend, db) |
-| `./setup-local.sh` | 💻 Configuración para desarrollo local sin Docker |
+| `./deploy.sh` | 🚀 Deploys the entire project with Docker |
+| `./stop.sh` | 🛑 Stops services |
+| `./logs.sh [service]` | 📊 Shows logs (optional: frontend, backend, db) |
+| `./setup-local.sh` | 💻 Configuration for local development without Docker |
 
-### Opción 2: Despliegue Manual con Docker
+### Option 2: Manual Deployment with Docker
 
-### Requisitos Previos
+### Prerequisites
 - Docker
 - Docker Compose
 
-### Levantar todos los servicios
+### Start all services
 
 ```bash
-# Construir y levantar todos los contenedores
+# Build and start all containers
 docker compose up --build
 
-# O en segundo plano
+# Or in background
 docker compose up -d --build
 ```
 
-Esto iniciará:
+This will start:
 - **Backend**: `http://localhost:8000`
 - **Frontend**: `http://localhost:5173`
 - **PostgreSQL**: `localhost:5432`
 
-### Primera ejecución
+### First run
 
 ```bash
-# Ejecutar migraciones de la base de datos
+# Run database migrations
 docker compose exec backend python manage.py migrate
 
-# Crear un superusuario (opcional)
+# Create a superuser (optional)
 docker compose exec backend python manage.py createsuperuser
 
-# Cargar datos de ejemplo (si existe seed_data command)
+# Load sample data (if seed_data command exists)
 docker compose exec backend python manage.py seed_data
 ```
 
-### Comandos útiles
+### Useful commands
 
 ```bash
-# Ver logs de todos los servicios
+# View logs of all services
 docker compose logs -f
 
-# Ver logs de un servicio específico
+# View logs of a specific service
 docker compose logs -f frontend
 docker compose logs -f backend
 
-# Detener todos los servicios
+# Stop all services
 docker compose down
 
-# Detener y eliminar volúmenes (elimina la base de datos)
+# Stop and remove volumes (deletes the database)
 docker compose down -v
 
-# Reiniciar un servicio específico
+# Restart a specific service
 docker compose restart frontend
 ```
 
 ---
 
-## 🛠️ Desarrollo Local (sin Docker)
+## 🛠️ Local Development (without Docker)
 
 ### Backend
 
 ```bash
 cd backend
 
-# Crear y activar entorno virtual
+# Create and activate virtual environment
 python -m venv .venv
 source .venv/bin/activate  # Linux/Mac
-# o
+# or
 .venv\Scripts\activate  # Windows
 
-# Instalar dependencias
+# Install dependencies
 pip install -r requirements.txt
 
-# Ejecutar migraciones
+# Run migrations
 python manage.py migrate
 
-# Crear superusuario
+# Create superuser
 python manage.py createsuperuser
 
-# Iniciar servidor
+# Start server
 python manage.py runserver
 ```
 
@@ -117,115 +117,115 @@ python manage.py runserver
 ```bash
 cd frontend
 
-# Instalar dependencias
+# Install dependencies
 npm install
 
-# Iniciar servidor de desarrollo
+# Start development server
 npm run dev
 ```
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 .
 ├── backend/              # Django REST Framework API
-│   ├── config/          # Configuración del proyecto
-│   ├── library/         # App principal
-│   ├── Dockerfile       # Dockerfile del backend
+│   ├── config/          # Project configuration
+│   ├── library/         # Main app
+│   ├── Dockerfile       # Backend Dockerfile
 │   └── requirements.txt
 │
 ├── frontend/            # React + TypeScript
 │   ├── src/
-│   │   ├── api/        # Cliente API
-│   │   ├── components/ # Componentes React
-│   │   ├── pages/      # Páginas
-│   │   └── types/      # Tipos TypeScript
-│   ├── Dockerfile      # Dockerfile del frontend
+│   │   ├── api/        # API Client
+│   │   ├── components/ # React Components
+│   │   ├── pages/      # Pages
+│   │   └── types/      # TypeScript Types
+│   ├── Dockerfile      # Frontend Dockerfile
 │   └── package.json
 │
-└── docker compose.yml  # Orquestación de servicios
+└── docker compose.yml  # Service orchestration
 ```
 
 ---
 
-## 🔑 Características
+## 🔑 Features
 
 ### Backend
 - ✅ Django REST Framework
-- ✅ Autenticación JWT
+- ✅ JWT Authentication
 - ✅ PostgreSQL
-- ✅ CRUD completo para Authors y Books
-- ✅ Búsqueda y filtros
-- ✅ Registro de usuarios
+- ✅ Full CRUD for Authors and Books
+- ✅ Search and filters
+- ✅ User registration
 
 ### Frontend
 - ✅ React 18 + TypeScript
-- ✅ Tailwind CSS con diseño glassmorphism
-- ✅ Autenticación completa
-- ✅ Gestión de Authors y Books
-- ✅ Búsqueda en tiempo real
-- ✅ UI moderna y responsiva
+- ✅ Tailwind CSS with glassmorphism design
+- ✅ Full authentication
+- ✅ Authors and Books management
+- ✅ Real-time search
+- ✅ Modern and responsive UI
 
 ---
 
-## 🌐 Endpoints API
+## 🌐 API Endpoints
 
-### Autenticación
-- `POST /api/register/` - Registro de usuario
-- `POST /api/token/` - Login (obtener tokens JWT)
-- `POST /api/token/refresh/` - Refrescar token
+### Authentication
+- `POST /api/register/` - User registration
+- `POST /api/token/` - Login (obtain JWT tokens)
+- `POST /api/token/refresh/` - Refresh token
 
 ### Authors
-- `GET /api/authors/` - Listar autores
-- `POST /api/authors/` - Crear autor
-- `GET /api/authors/:id/` - Obtener autor
-- `PATCH /api/authors/:id/` - Actualizar autor
-- `DELETE /api/authors/:id/` - Eliminar autor
+- `GET /api/authors/` - List authors
+- `POST /api/authors/` - Create author
+- `GET /api/authors/:id/` - Get author
+- `PATCH /api/authors/:id/` - Update author
+- `DELETE /api/authors/:id/` - Delete author
 
 ### Books
-- `GET /api/books/` - Listar libros
-- `POST /api/books/` - Crear libro
-- `GET /api/books/:id/` - Obtener libro
-- `PATCH /api/books/:id/` - Actualizar libro
-- `DELETE /api/books/:id/` - Eliminar libro
+- `GET /api/books/` - List books
+- `POST /api/books/` - Create book
+- `GET /api/books/:id/` - Get book
+- `PATCH /api/books/:id/` - Update book
+- `DELETE /api/books/:id/` - Delete book
 
 ---
 
 ## 🐞 Troubleshooting
 
-### El frontend no carga
+### Frontend doesn't load
 ```bash
-# Verificar logs
+# Check logs
 docker compose logs frontend
 
-# Reconstruir el contenedor
+# Rebuild container
 docker compose up --build frontend
 ```
 
-### Errores de base de datos
+### Database errors
 ```bash
-# Eliminar y recrear la base de datos
+# Delete and recreate database
 docker compose down -v
 docker compose up -d db
 docker compose exec backend python manage.py migrate
 ```
 
-### Hot reload no funciona en Docker
-El archivo `vite.config.ts` está configurado con `usePolling: true` para que funcione el hot reload en Docker.
+### Hot reload not working in Docker
+The `vite.config.ts` file is configured with `usePolling: true` for hot reload to work in Docker.
 
 ---
 
-## 📝 Notas de Desarrollo
+## 📝 Development Notes
 
-- El backend usa SQLite en desarrollo local y PostgreSQL en Docker
-- El frontend se conecta a `http://localhost:8000` por defecto
-- Los cambios en el código se reflejan automáticamente (hot reload)
-- Los datos de PostgreSQL persisten en un volumen Docker
+- The backend uses SQLite in local development and PostgreSQL in Docker
+- The frontend connects to `http://localhost:8000` by default
+- Code changes are reflected automatically (hot reload)
+- PostgreSQL data persists in a Docker volume
 
 ---
 
-## 📄 Licencia
+## 📄 License
 
-Este proyecto es de código abierto y está disponible bajo la licencia MIT.
+This project is open source and available under the MIT license.
